@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도카도카 비트 음원 검수</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--line:#dfe4ea;--ink:#1c2632;--sub:#667385;--ok:#1f8a4c;--bad:#d1393a;--cur:#fff6d6;--acc:#2160b0}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 'Malgun Gothic','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#1f2d3d;color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:16px;margin:0 8px 0 0}header .stat{font-size:13px;opacity:.9}header .stat b{font-size:15px}
+header a,header button,header label{color:#fff;font-size:13px}header button{background:#33475e;border:1px solid #4d637c;border-radius:6px;padding:4px 9px;cursor:pointer}
+.bar{flex:1;min-width:120px;height:8px;background:#33475e;border-radius:4px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.wrap{display:flex;align-items:flex-start}
+nav{width:300px;flex:none;position:sticky;top:46px;max-height:calc(100vh - 46px);overflow:auto;background:#fff;border-right:1px solid var(--line);padding:8px 0 30px;font-size:13px}
+nav .c{font-weight:bold;padding:6px 12px 4px;cursor:pointer;display:flex;justify-content:space-between;border-top:1px solid #eef1f4}
+nav .l{padding:3px 12px 3px 22px;cursor:pointer;display:flex;justify-content:space-between;color:#33475b}
+nav .g{padding:2px 12px 2px 36px;cursor:pointer;display:flex;justify-content:space-between;color:#4b5866;font-size:12.5px}
+nav .on{background:#e3eefc}nav div:hover{background:#f0f5fb}nav .n{color:#8a96a5;font-weight:normal;white-space:nowrap;margin-left:6px}nav .n .x{color:var(--bad)}
+main{flex:1;min-width:0;padding:10px 16px 80px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tools input[type=search]{flex:1;min-width:160px;padding:6px 9px;border:1px solid #c6ced8;border-radius:6px;font-size:14px}
+.tools select{padding:5px;border:1px solid #c6ced8;border-radius:6px}.tools label{font-size:13px;color:#445}
+.crumb{font-size:13px;color:var(--sub);margin:0 0 8px}.crumb b{color:var(--ink)}
+h3.grp{font-size:14px;margin:16px 0 6px;color:#33475b;border-bottom:2px solid #cfd8e3;padding-bottom:3px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.it .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.it .hd .t{font-weight:bold;font-size:15px}.it .hd .id{color:#8a96a5;font-size:11.5px}
+.tag{display:inline-block;font-size:11px;border-radius:9px;padding:0 7px;background:#eef2f7;color:#4b5866}
+.jp{font-size:20px;margin:4px 0 0;font-family:'Noto Sans JP','Meiryo','Yu Gothic',sans-serif}.rd{color:#566;font-size:13px}.snd{color:#8a4b00;font-size:14px}.ko{font-weight:bold;font-size:14.5px}
+.note{color:var(--sub);font-size:12.5px}
+table.ch{border-collapse:collapse;margin:5px 0;font-size:13px}table.ch td{border:1px solid #e6eaef;padding:2px 7px}table.ch td:first-child{font-family:'Noto Sans JP','Meiryo',sans-serif;font-size:15px}
+.ln{border-left:3px solid #cfd8e3;padding:2px 0 2px 9px;margin:6px 0}.ln.me{border-color:#8fc1ff}.ln .sp{font-size:11.5px;color:var(--sub)}
+.ex{background:#f7f9fb;border-radius:6px;padding:4px 8px;margin:6px 0}
+.fs{margin-top:6px;border-top:1px dashed #e1e6ec;padding-top:4px}
+.f{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:6px;flex-wrap:wrap}.f.cur{background:var(--cur)}
+.f .pl{width:34px;height:30px;border-radius:15px;border:1px solid #b9c6d6;background:#fff;cursor:pointer;font-size:14px}
+.f .lb{flex:1;min-width:140px;font-size:13px}.f .lb small{color:#99a;font-size:11px}
+.f button.m{border:1px solid #c6ced8;background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:13px}
+.f.ok button.mo{background:var(--ok);color:#fff;border-color:var(--ok)}.f.bad button.mb{background:var(--bad);color:#fff;border-color:var(--bad)}
+.f .why{flex-basis:100%;display:none;padding:4px 0 4px 40px}.f.bad .why,.f.open .why{display:block}
+.why span{display:inline-block;border:1px solid #e3b3b3;border-radius:12px;padding:1px 9px;margin:2px 3px 2px 0;font-size:12px;cursor:pointer;background:#fff}
+.why span.on{background:var(--bad);color:#fff;border-color:var(--bad)}.why input{width:100%;max-width:520px;margin-top:3px;padding:4px 7px;border:1px solid #d6b4b4;border-radius:5px}
+.pg{display:flex;gap:6px;justify-content:center;margin:14px 0;flex-wrap:wrap}.pg button{border:1px solid #c6ced8;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}.pg button.on{background:var(--acc);color:#fff}
+.keys{font-size:12px;color:var(--sub)}kbd{border:1px solid #c6ced8;border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;font-size:11px}
+.empty{padding:40px;text-align:center;color:var(--sub)}
+#menu{display:none}
+@media (max-width:820px){nav{display:none;position:fixed;top:46px;left:0;width:86vw;z-index:6;height:calc(100vh - 46px);box-shadow:4px 0 18px #0003}nav.show{display:block}#menu{display:inline-block}main{padding:8px}}
+</style></head><body>
+<header><button id="menu">☰ 분류</button><h1>🎧 음원 검수</h1>
+<span class="stat">검수 <b id="sDone">0</b> / <span id="sAll">0</span> · <span style="color:#7fe0a6">좋음 <b id="sOk">0</b></span> · <span style="color:#ff9b9b">이상 <b id="sBad">0</b></span></span>
+<div class="bar"><i id="bOk" style="background:#3fbf73"></i><i id="bBad" style="background:#e45c5c"></i></div>
+<a href="bad.csv" id="dl">⬇ 이상 목록 내려받기(엑셀)</a><button id="bk" title="검수 표시 전부를 파일 하나로 받기 · 다른 컴퓨터나 작업 컴퓨터 화면에서 불러오면 이어서 할 수 있음">결과 파일 받기</button><label style="cursor:pointer" title="받아 둔 결과 파일을 여기 합치기"><input type="file" id="imp" accept=".json" hidden>결과 파일 불러오기</label><span id="where" class="stat"></span><button id="help">단축키</button></header>
+<div class="wrap"><nav id="nav"></nav><main>
+<div class="tools"><input type="search" id="q" placeholder="찾기 — 일본어 · 뜻 · id · 파일 이름 (예: 待って · 병원 · n5-w001)">
+<select id="st"><option value="">상태 전체</option><option value="todo">아직 안 들음</option><option value="bad">이상 표시</option><option value="ok">좋음</option></select>
+<label><input type="checkbox" id="autoNext" checked> 좋음 누르면 다음 소리</label>
+<label><input type="checkbox" id="chain"> 끝나면 다음 소리 저절로</label>
+<label>빠르기 <select id="rate"><option>1</option><option>0.75</option><option>0.5</option></select></label></div>
+<p class="keys" id="keys" style="display:none"><kbd>Space</kbd> 듣기·멈춤 · <kbd>J</kbd>/<kbd>↓</kbd> 다음 소리 · <kbd>K</kbd>/<kbd>↑</kbd> 앞 소리 · <kbd>R</kbd> 처음부터 · <kbd>1</kbd> 좋음 · <kbd>2</kbd> 이상 · <kbd>0</kbd> 표시 지우기 · <kbd>N</kbd> 다음 쪽 — 이상을 누르면 까닭을 고르고 메모를 적을 수 있어요(저절로 저장)</p>
+<p class="crumb" id="crumb"></p><div id="list"><div class="empty">목록을 읽는 중…</div></div><div class="pg" id="pg"></div>
+</main></div>
+<script>
+const TAGS=['읽기·발음이 틀림','말이 잘림','소리가 작음·큼','반주가 목소리를 가림','박이 어긋남','잡음·끊김','글과 소리가 다름','뜻이 틀림','너무 빠름·느림','기타'];
+const PER=40;let C,R={},F={cat:'',lv:'',grp:'',st:'',q:''},page=0,view=[],queue=[],cur=-1;
+const A=new Audio();A.preload='auto';
+// 웹판: 작업 컴퓨터 서버가 아니면 소리는 깃허브 음원 저장소 공개 주소에서, 표시는 이 브라우저에 저장
+const WEB=!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)||/[?&]web/.test(location.search);
+const PUB='https://vinni-tokyo.github.io/dokadoka-beat-audio-';
+const src=p=>WEB?(p.startsWith('n4duo/')?'':PUB+(p.startsWith('journey_audio/')?'journey':p.startsWith('lab/')?'lab':'main')+'/beat-game/'+encodeURI(p)):'a/'+encodeURI(p);
+const LS='dkb-review-v1';const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
+const lsPut=()=>{try{localStorage.setItem(LS,JSON.stringify(R))}catch(e){alert('이 브라우저에 저장하지 못했어요 — 「결과 파일 받기」로 따로 받아 두세요')}};
+let BYP={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stOf=p=>(R[p]||{}).st||'';
+async function init(){
+  [C,R]=await Promise.all([fetch('catalog.json').then(r=>r.json()),WEB?lsGet():fetch('reviews.json').then(r=>r.json())]);
+  for(const it of C.items)for(const f of it.files)BYP[f.p]=[it,f];
+  $('where').textContent=WEB?'· 웹판: 표시는 이 브라우저에 저장됨':'· 작업 컴퓨터: 표시는 review 폴더에 저장됨';
+  for(const it of C.items){it._s=[it.title,it.jp,it.rd,it.ko,it.id,it.grp,it.snd,(it.lines||[]).map(l=>l.jp+' '+l.ko).join(' '),it.files.map(f=>f.p).join(' ')].join(' ').toLowerCase()}
+  const h=new URLSearchParams(location.hash.slice(1));for(const k in F)F[k]=h.get(k)||'';page=+h.get('page')||0;
+  $('q').value=F.q;$('st').value=F.st;nav();apply();
+}
+function counts(list){let n=0,ok=0,bad=0;for(const it of list)for(const f of it.files){n++;const s=stOf(f.p);if(s==='ok')ok++;else if(s==='bad')bad++}return{n,ok,bad}}
+function stat(){const c=counts(C.items);$('sAll').textContent=c.n.toLocaleString();$('sDone').textContent=(c.ok+c.bad).toLocaleString();$('sOk').textContent=c.ok.toLocaleString();$('sBad').textContent=c.bad.toLocaleString();
+  $('bOk').style.width=(c.ok/c.n*100)+'%';$('bBad').style.width=(c.bad/c.n*100)+'%'}
+function nlab(c){return `<span class="n">${c.ok+c.bad}/${c.n}${c.bad?` · <span class="x">✗${c.bad}</span>`:''}</span>`}
+function nav(){
+  const T={};for(const it of C.items){((T[it.cat]??={})[it.lv]??={})[it.grp]??=[];T[it.cat][it.lv][it.grp].push(it)}
+  let h=`<div class="c ${!F.cat?'on':''}" data-f="||">전체 보기 ${nlab(counts(C.items))}</div>`;
+  for(const cat of C.cats){if(!T[cat])continue;const all=Object.values(T[cat]).flatMap(o=>Object.values(o).flat());
+    h+=`<div class="c ${F.cat===cat&&!F.lv?'on':''}" data-f="${esc(cat)}||">${esc(cat)} ${nlab(counts(all))}</div>`;
+    if(F.cat!==cat)continue;
+    const lvs=Object.keys(T[cat]).sort((a,b)=>C.lvs.indexOf(a)-C.lvs.indexOf(b));
+    for(const lv of lvs){const L=Object.values(T[cat][lv]).flat();
+      h+=`<div class="l ${F.lv===lv&&!F.grp?'on':''}" data-f="${esc(cat)}|${esc(lv)}|">${esc(lv)} ${nlab(counts(L))}</div>`;
+      if(F.lv!==lv&&lvs.length>1)continue;
+      for(const g of Object.keys(T[cat][lv]).sort())h+=`<div class="g ${F.grp===g&&F.lv===lv?'on':''}" data-f="${esc(cat)}|${esc(lv)}|${esc(g)}">${esc(g)} ${nlab(counts(T[cat][lv][g]))}</div>`}}
+  $('nav').innerHTML=h;stat();
+}
+$('nav').onclick=e=>{const d=e.target.closest('[data-f]');if(!d)return;[F.cat,F.lv,F.grp]=d.dataset.f.split('|');page=0;nav();apply();$('nav').classList.remove('show');scrollTo(0,0)};
+function pass(it){if(F.cat&&it.cat!==F.cat||F.lv&&it.lv!==F.lv||F.grp&&it.grp!==F.grp)return false;
+  if(F.q&&!F.q.toLowerCase().split(/\s+/).every(w=>it._s.includes(w)))return false;
+  if(F.st){const ss=it.files.map(f=>stOf(f.p));if(F.st==='todo'?!ss.some(s=>!s):!ss.includes(F.st))return false}return true}
+function apply(){view=C.items.filter(pass);const np=Math.max(1,Math.ceil(view.length/PER));if(page>=np)page=np-1;
+  const h=new URLSearchParams();for(const k in F)if(F[k])h.set(k,F[k]);if(page)h.set('page',page);history.replaceState(null,'','#'+h);
+  const c=counts(view);$('crumb').innerHTML=`<b>${esc([F.cat||'전체',F.lv,F.grp].filter(Boolean).join(' › '))}</b> · 항목 ${view.length.toLocaleString()}개 · 소리 ${c.n.toLocaleString()}개 (검수 ${c.ok+c.bad} · 이상 ${c.bad})${F.q?` · 찾기 「${esc(F.q)}」`:''}`;
+  render();pager(np)}
+function chT(ch){return ch&&ch.length?`<table class="ch">${ch.map(c=>`<tr><td>${esc(c.jp)}</td><td class="rd">${esc(c.rd||'')}</td><td class="snd">${esc(c.snd||'')}</td><td>${esc(c.ko||'')}</td></tr>`).join('')}</table>`:''}
+function card(it){
+  let b=`<div class="it" data-k="${it.k}"><div class="hd"><span class="t">${esc(it.title)}</span><span class="tag">${esc(it.lv)}</span>${it.sub?`<span class="tag">${esc(it.sub)}</span>`:''}<span class="id">${esc(it.id||'')}</span></div>`;
+  if(it.story)b+=`<div class="note">장면: ${esc(it.story)}</div>`;
+  if(it.jp&&it.jp!==it.title||it.jp&&(it.rd||it.ko))b+=`<div class="jp">${esc(it.jp)}</div>`;
+  if(it.rd)b+=`<div class="rd">읽기: ${esc(it.rd)}</div>`;
+  if(it.snd)b+=`<div class="snd">한국 소리: ${esc(it.snd)}</div>`;
+  if(it.ko)b+=`<div class="ko">뜻: ${esc(it.ko)}</div>`;
+  if(it.ch&&!it.ex)b+=chT(it.ch);
+  if(it.ex)b+=`<div class="ex"><div class="note">예문</div><div class="jp" style="font-size:17px">${esc(it.ex.jp)}</div><div class="rd">${esc(it.ex.rd||'')}</div>${it.ex.snd?`<div class="snd">한국 소리: ${esc(it.ex.snd)}</div>`:''}<div class="ko">${esc(it.ex.ko)}</div>${chT(it.ch)}</div>`;
+  for(const l of it.lines||[])b+=`<div class="ln ${l.sp==='나'?'me':''}">${l.sp?`<div class="sp">${esc(l.sp)}</div>`:''}<div class="jp" style="font-size:17px">${esc(l.jp)}</div>${l.rd?`<div class="rd">${esc(l.rd)}</div>`:''}${l.snd?`<div class="snd">${esc(l.snd)}</div>`:''}<div class="ko">${esc(l.ko)}</div>${chT(l.ch)}</div>`;
+  if(it.note)b+=`<div class="note">${esc(it.note)}</div>`;
+  b+=`<div class="fs">${it.files.map(f=>frow(f)).join('')}</div></div>`;return b}
+function frow(f){const r=R[f.p]||{},s=r.st||'',tg=r.tags||[];
+  return `<div class="f ${s}" data-p="${esc(f.p)}"><button class="pl" title="듣기">▶</button><span class="lb">${esc(f.label)}<br><small>${esc(f.p)}</small></span>
+  <button class="m mo" title="좋음 (1)">✓ 좋음</button><button class="m mb" title="이상 (2)">✗ 이상</button>
+  <div class="why">${TAGS.map(t=>`<span class="${tg.includes(t)?'on':''}">${t}</span>`).join('')}<input placeholder="메모(무엇이 이상한지 · 몇 초쯤 · 저절로 저장)" value="${esc(r.note||'')}"></div></div>`}
+function render(){const items=view.slice(page*PER,page*PER+PER);let h='',g='';
+  for(const it of items){if(it.grp!==g){g=it.grp;h+=`<h3 class="grp">${esc(it.cat)} › ${esc(it.lv)} › ${esc(g)}</h3>`}h+=card(it)}
+  $('list').innerHTML=h||'<div class="empty">맞는 소리가 없어요.</div>';queue=[...$('list').querySelectorAll('.f')];cur=-1}
+function pager(np){if(np<2){$('pg').innerHTML='';return}let h='';for(let i=0;i<np;i++){if(np>14&&Math.abs(i-page)>3&&i>1&&i<np-2){if(!h.endsWith('…'))h+='…';continue}h+=`<button class="${i===page?'on':''}" data-pg="${i}">${i+1}</button>`}
+  $('pg').innerHTML=h+` <span class="keys">${page+1}/${np}쪽</span>`}
+$('pg').onclick=e=>{const b=e.target.closest('[data-pg]');if(b){page=+b.dataset.pg;apply();scrollTo(0,0)}};
+function setCur(i,play=true){if(i<0||i>=queue.length)return;queue[cur]?.classList.remove('cur');cur=i;const el=queue[i];el.classList.add('cur');
+  el.scrollIntoView({block:'nearest',behavior:'smooth'});if(play){const u=src(el.dataset.p);if(!u){el.querySelector('.lb small').textContent=el.dataset.p+' — 아직 웹에 안 올라간 소리(작업 컴퓨터 화면에서 들으세요)';return}A.src=u;A.playbackRate=+$('rate').value;A.play().catch(()=>{});mark()}}
+function mark(){queue.forEach((q,i)=>q.querySelector('.pl').textContent=i===cur&&!A.paused?'⏸':'▶')}
+A.onplay=A.onpause=mark;A.onended=()=>{mark();if($('chain').checked)setCur(cur+1)};
+A.onerror=()=>{const el=queue[cur];if(el){el.querySelector('.lb small').textContent+=' — 소리를 못 읽음'}};
+async function save(p,o){const r={...(R[p]||{}),...o,t:new Date().toLocaleString('sv').slice(0,19)};if(!r.st&&!r.note){delete R[p]}else R[p]=r;
+  const el=queue.find(q=>q.dataset.p===p);if(el){el.className='f '+(r.st||'')+(el.classList.contains('cur')?' cur':'')+(el.classList.contains('open')?' open':'')}
+  if(WEB){lsPut()}else try{await fetch('review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p,st:r.st||'',tags:r.tags||[],note:r.note||''})})}catch(e){alert('저장 못 함 — 서버가 켜져 있는지 보세요')}
+  nav();const c=counts(view);$('crumb').innerHTML=$('crumb').innerHTML.replace(/\(검수 \d+ · 이상 \d+\)/,`(검수 ${c.ok+c.bad} · 이상 ${c.bad})`)}
+function good(i){const el=queue[i];if(!el)return;const p=el.dataset.p;save(p,{st:stOf(p)==='ok'?'':'ok',tags:[]});el.classList.remove('open');if($('autoNext').checked&&stOf(p)==='ok')setCur(i+1)}
+function bad(i){const el=queue[i];if(!el)return;const p=el.dataset.p;if(stOf(p)==='bad'){save(p,{st:''});return}save(p,{st:'bad'});setTimeout(()=>el.querySelector('.why input').focus({preventScroll:true}),50)}
+$('list').onclick=e=>{const f=e.target.closest('.f');if(!f)return;const i=queue.indexOf(f),p=f.dataset.p;
+  if(e.target.classList.contains('pl')){if(i===cur&&!A.paused)A.pause();else if(i===cur&&A.src)A.play();else setCur(i)}
+  else if(e.target.classList.contains('mo')){setCur(i,false);good(i)}
+  else if(e.target.classList.contains('mb')){setCur(i,false);bad(i)}
+  else if(e.target.tagName==='SPAN'&&e.target.parentNode.classList.contains('why')){const t=e.target.textContent,tg=new Set((R[p]||{}).tags||[]);tg.has(t)?tg.delete(t):tg.add(t);e.target.classList.toggle('on');save(p,{st:'bad',tags:[...tg]})}};
+$('list').addEventListener('change',e=>{if(e.target.matches('.why input')){const f=e.target.closest('.f');save(f.dataset.p,{note:e.target.value.trim()})}});
+let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=$('q').value.trim();page=0;apply()},250)};
+$('st').onchange=()=>{F.st=$('st').value;page=0;apply()};$('rate').onchange=()=>A.playbackRate=+$('rate').value;
+$('help').onclick=()=>{const k=$('keys');k.style.display=k.style.display?'':'none'};$('menu').onclick=()=>$('nav').classList.toggle('show');
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')){if(e.key==='Escape')e.target.blur();return}
+  const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();if(cur<0)setCur(0);else A.paused?A.play():A.pause()}
+  else if(k==='j'||k==='arrowdown'){e.preventDefault();setCur(cur+1)}else if(k==='k'||k==='arrowup'){e.preventDefault();setCur(Math.max(0,cur-1))}
+  else if(k==='r'){A.currentTime=0;A.play()}else if(k==='1'){good(cur)}else if(k==='2'){bad(cur)}
+  else if(k==='0'&&queue[cur]){save(queue[cur].dataset.p,{st:'',tags:[],note:''});queue[cur].querySelector('.why input').value=''}
+  else if(k==='n'){const np=Math.ceil(view.length/PER);if(page<np-1){page++;apply();scrollTo(0,0)}}});
+const csvq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function down(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove()}
+$('dl').onclick=e=>{if(!WEB)return;e.preventDefault();const rows=[['상태','분류','급','묶음','항목','소리 갈래','파일','일본어','읽기','뜻','이상한 점','메모','표시한 때']];
+  for(const [p,r] of Object.entries(R)){if(r.st!=='bad'&&!r.note)continue;const [it,f]=BYP[p]||[{},{}];
+    rows.push([r.st==='bad'?'이상':r.st==='ok'?'좋음':'메모',it.cat,it.lv,it.grp,it.title,f.label,p,it.jp,it.rd,it.ko,(r.tags||[]).join(' · '),r.note,r.t])}
+  down('음원검수_이상목록.csv','\ufeff'+rows.map(r=>r.map(csvq).join(',')).join('\r\n'),'text/csv')};
+$('bk').onclick=()=>down('음원검수_결과_'+new Date().toLocaleDateString('sv')+'.json',JSON.stringify(R,null,1),'application/json');
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(x){alert('결과 파일이 아니에요');return}
+  let n=0;for(const [p,r] of Object.entries(d)){if(!BYP[p]||!r)continue;const o=R[p];if(o&&o.t&&r.t&&o.t>r.t)continue;R[p]={...r};n++;
+    if(!WEB)await fetch('review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p,st:r.st||'',tags:r.tags||[],note:r.note||''})})}
+  if(WEB)lsPut();nav();apply();alert(n+'개 표시를 합쳤어요');e.target.value=''};
+init();
+</script></body></html>
